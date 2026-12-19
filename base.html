@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}TalentLens{% endblock %} · Resume Intelligence</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+{% if session.get('user_id') %}
+<div class="app-shell">
+<aside class="sidebar" id="sidebar"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">T</span><span>Talent<span class="brand-light">Lens</span><small>RESUME INTELLIGENCE</small></span></a>
+<div class="nav-label">WORKSPACE</div>
+<a class="nav-link {% if request.endpoint=='dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">▦ <span>Overview</span></a>
+<a class="nav-link {% if request.endpoint in ['candidates','candidate','compare'] %}active{% endif %}" href="{{ url_for('candidates') }}">♙ <span>Candidates</span></a>
+<a class="nav-link {% if request.endpoint=='upload' %}active{% endif %}" href="{{ url_for('upload') }}">⇧ <span>Upload resumes</span></a>
+<a class="nav-link {% if request.endpoint=='jobs' %}active{% endif %}" href="{{ url_for('jobs') }}">▤ <span>Job requirements</span></a>
+<div class="sidebar-bottom"><div class="user-mini"><div class="avatar-small">{{ session.get('username','A')[:1]|upper }}</div><div><b>{{ session.get('username') }}</b><small>Administrator</small></div></div><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="logout">↪ Sign out</button></form></div>
+</aside>
+<main class="main-area"><header class="topbar"><button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div><span class="eyebrow">TALENT ACQUISITION</span><b>{% block page_heading %}Overview{% endblock %}</b></div><div class="top-right"><span class="secure-dot"></span> Secure workspace <div class="avatar-small">{{ session.get('username','A')[:1]|upper }}</div></div></header>
+<div class="content">
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="alerts">{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</div></main></div>
+{% else %}{% block auth_content %}{% endblock %}{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}{% block auth_content %}
+<div class="login-wrap"><div class="login-card"><a class="brand login-brand" href="#"><span class="brand-mark">T</span><span>Talent<span class="brand-light">Lens</span><small>RESUME INTELLIGENCE</small></span></a><p class="eyebrow">HR WORKSPACE</p><h1>Welcome back</h1><p class="muted">Sign in to review candidates and manage hiring pipelines.</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><label>Username</label><input name="username" autocomplete="username" required placeholder="Enter username"><label>Password</label><input name="password" type="password" autocomplete="current-password" required placeholder="Enter password"><button class="btn primary full">Sign in <span>→</span></button></form><p class="tiny muted">Authorized HR personnel only. Candidate data is confidential.</p></div></div>
+{% endblock %}
